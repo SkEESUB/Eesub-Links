@@ -18,8 +18,10 @@ export interface ProfileLink {
   id: string;
   /** Primary label displayed on the clay card */
   title: string;
-  /** Supporting description */
+  /** Full description shown on tablet/desktop */
   subtitle?: string;
+  /** Concise description shown on compact mobile viewports */
+  mobileSubtitle?: string;
   /** Destination URL. Leave undefined or empty when unconfigured */
   url?: string;
   /** Icon key rendered by LinkIcon */
@@ -50,7 +52,7 @@ export const PROFILE_IDENTITY = {
 /**
  * Centralized link configuration for Eesub Links.
  *
- * To edit a link: update `title`, `subtitle`, `url`, `icon`, or `clay`.
+ * To edit a link: update `title`, `subtitle`, `mobileSubtitle`, `url`, `icon`, or `clay`.
  * To reorder links: update each item's `order` number.
  * To disable a link: set `enabled: false`.
  * To add a link: append a new ProfileLink object with a unique `id`.
@@ -60,6 +62,7 @@ export const PROFILE_LINKS: ProfileLink[] = [
     id: 'portfolio',
     title: 'My Portfolio',
     subtitle: 'Explore my work and digital portfolio.',
+    mobileSubtitle: 'Explore my work.',
     url: 'https://eesub-labs-teal.vercel.app/',
     icon: 'portfolio',
     clay: {
@@ -76,6 +79,7 @@ export const PROFILE_LINKS: ProfileLink[] = [
     id: 'resume',
     title: 'My Resume',
     subtitle: 'View my resume and professional experience.',
+    mobileSubtitle: 'View my resume.',
     url: 'https://drive.google.com/file/d/1CLDm-66yL1v8yC_KfAGz-zioD1IuP52e/view?usp=drivesdk',
     icon: 'resume',
     clay: {
@@ -92,6 +96,7 @@ export const PROFILE_LINKS: ProfileLink[] = [
     id: 'whatsapp',
     title: 'WhatsApp',
     subtitle: "Let's connect and chat with me.",
+    mobileSubtitle: "Let's connect.",
     url: 'https://wa.me/919505561854',
     icon: 'whatsapp',
     clay: {
@@ -108,6 +113,7 @@ export const PROFILE_LINKS: ProfileLink[] = [
     id: 'instagram',
     title: 'Instagram',
     subtitle: 'Follow my updates and behind-the-scenes.',
+    mobileSubtitle: 'Follow my updates.',
     url: 'https://www.instagram.com/cubic_soul_?jplx=M3Y3ejhucXJ0Nm5n',
     icon: 'instagram',
     clay: {

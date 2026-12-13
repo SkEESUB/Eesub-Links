@@ -18,10 +18,10 @@ export function ProfileAvatar({
   const [hasError, setHasError] = useState(false);
 
   return (
-    <div className="relative mb-5 flex items-center justify-center">
+    <div className="relative mb-2.5 flex items-center justify-center sm:mb-4">
       {/* Raised clay outer ring */}
-      <div className="clay-avatar-frame rounded-full p-2">
-        <div className="clay-avatar-well relative h-24 w-24 overflow-hidden rounded-full sm:h-[104px] sm:w-[104px]">
+      <div className="clay-avatar-frame rounded-full p-1.5 sm:p-2">
+        <div className="clay-avatar-well relative h-16 w-16 overflow-hidden rounded-full sm:h-[96px] sm:w-[96px]">
           {!hasError ? (
             <img
               src={src}
