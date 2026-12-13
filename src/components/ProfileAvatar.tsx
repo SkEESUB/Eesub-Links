@@ -7,9 +7,9 @@ interface ProfileAvatarProps {
 }
 
 /**
- * Primary profile photograph component.
+ * Primary profile photograph component with a raised clay frame.
  * Place your genuine photograph at `public/images/profile.jpg` (configured in `src/config/links.ts`).
- * Until supplied, renders a refined, intentional portrait-silhouette placeholder.
+ * Until supplied, renders a sculpted pastel clay portrait placeholder.
  */
 export function ProfileAvatar({
   src = PROFILE_IDENTITY.avatarPath,
@@ -19,15 +19,9 @@ export function ProfileAvatar({
 
   return (
     <div className="relative mb-5 flex items-center justify-center">
-      {/* Soft purple/cyan ambient glow behind the portrait */}
-      <div
-        className="pointer-events-none absolute -inset-3.5 rounded-full bg-gradient-to-tr from-[rgba(155,92,255,0.36)] via-[rgba(0,217,255,0.24)] to-[rgba(255,77,157,0.18)] opacity-85 blur-xl"
-        aria-hidden="true"
-      />
-
-      {/* Gradient border ring */}
-      <div className="relative rounded-full bg-gradient-to-tr from-[#9B5CFF] via-[#7C3AED] to-[#00D9FF] p-[3px] shadow-[0_16px_36px_-10px_rgba(109,40,217,0.34),0_6px_16px_-4px_rgba(0,217,255,0.22)]">
-        <div className="relative h-24 w-24 overflow-hidden rounded-full bg-gradient-to-br from-[#F7F3FF] via-[#EFE9FF] to-[#E4F8FD] ring-2 ring-white/95 sm:h-[106px] sm:w-[106px]">
+      {/* Raised clay outer ring */}
+      <div className="clay-avatar-frame rounded-full p-2">
+        <div className="clay-avatar-well relative h-24 w-24 overflow-hidden rounded-full sm:h-[104px] sm:w-[104px]">
           {!hasError ? (
             <img
               src={src}
@@ -41,30 +35,39 @@ export function ProfileAvatar({
             <div
               className="relative flex h-full w-full items-center justify-center overflow-hidden"
               role="img"
-              aria-label="Shaik Eesub Vali profile portrait placeholder"
+              aria-label="Shaik Eesub Vali clay portrait placeholder"
             >
-              {/* Soft inner atmospheric sheen */}
-              <div
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_25%,rgba(255,255,255,0.9),transparent_60%)]"
-                aria-hidden="true"
-              />
-              {/* Intentional abstract portrait silhouette */}
+              {/* Soft sculpted clay portrait silhouette */}
               <svg
-                viewBox="0 0 80 80"
+                viewBox="0 0 96 96"
                 fill="none"
-                className="relative h-full w-full"
+                className="h-full w-full"
                 aria-hidden="true"
               >
                 <defs>
-                  <linearGradient id="avatarSilhouette" x1="20" y1="16" x2="60" y2="74" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#9B5CFF" stopOpacity="0.52" />
-                    <stop offset="100%" stopColor="#00D9FF" stopOpacity="0.48" />
+                  <linearGradient id="clayHead" x1="34" y1="22" x2="62" y2="50" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#C4B5FD" />
+                    <stop offset="100%" stopColor="#A78BFA" />
+                  </linearGradient>
+                  <linearGradient id="clayShoulders" x1="24" y1="54" x2="72" y2="88" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#A78BFA" />
+                    <stop offset="100%" stopColor="#83DDF2" />
                   </linearGradient>
                 </defs>
-                <circle cx="40" cy="30" r="13" fill="url(#avatarSilhouette)" />
+                {/* Soft clay head */}
+                <circle cx="48" cy="36" r="15" fill="url(#clayHead)" />
+                <ellipse cx="43.5" cy="31" rx="4.5" ry="2.8" fill="#FFFFFF" fillOpacity="0.45" />
+                {/* Soft clay shoulders */}
                 <path
-                  d="M17 70C17 56.7452 27.2975 46 40 46C52.7025 46 63 56.7452 63 70"
-                  fill="url(#avatarSilhouette)"
+                  d="M21 84C21 67.4315 33.0883 55 48 55C62.9117 55 75 67.4315 75 84"
+                  fill="url(#clayShoulders)"
+                />
+                <path
+                  d="M32 65C36 60.5 41.5 58.5 48 58.5"
+                  stroke="#FFFFFF"
+                  strokeOpacity="0.45"
+                  strokeWidth="3"
+                  strokeLinecap="round"
                 />
               </svg>
             </div>

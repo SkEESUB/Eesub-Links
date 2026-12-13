@@ -4,16 +4,16 @@ import { ProfileAvatar } from './ProfileAvatar';
 export function IdentityHeader() {
   return (
     <header className="flex flex-col items-center text-center">
-      {/* Brand Eyebrow */}
-      <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[rgba(155,92,255,0.2)] bg-white/75 px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.14em] uppercase text-[#5B21B6] shadow-[0_2px_12px_-4px_rgba(155,92,255,0.18)] backdrop-blur-md">
+      {/* Sculpted clay brand pill */}
+      <div className="clay-pill-badge mb-5 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[11px] font-semibold tracking-[0.14em] uppercase text-[#5C4B9E]">
         <span
-          className="h-1.5 w-1.5 rounded-full bg-gradient-to-tr from-[#9B5CFF] to-[#00D9FF]"
+          className="h-2 w-2 rounded-full bg-[#A78BFA] shadow-[inset_1px_1px_2px_rgba(255,255,255,0.85),0_1px_3px_rgba(109,74,255,0.35)]"
           aria-hidden="true"
         />
         <span>{PROFILE_IDENTITY.brandName}</span>
       </div>
 
-      {/* Primary Profile Photograph */}
+      {/* Raised clay portrait */}
       <ProfileAvatar />
 
       {/* Personal Identity */}

@@ -11,9 +11,9 @@ export function LinkList({ links }: LinkListProps) {
   return (
     <nav aria-label="Essential links" className="w-full">
       <ul className="m-0 flex list-none flex-col gap-3.5 p-0">
-        {sortedLinks.map((link, index) => (
+        {sortedLinks.map((link) => (
           <li key={link.id}>
-            <LinkButton link={link} index={index} />
+            <LinkButton link={link} />
           </li>
         ))}
       </ul>

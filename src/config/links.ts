@@ -1,16 +1,22 @@
 export type LinkIconId = 'portfolio' | 'resume' | 'whatsapp' | 'instagram' | 'globe' | 'mail';
 
-export interface LinkAccent {
-  /** Primary hex accent color */
-  hex: string;
-  /** RGB triplet for alpha-blended glass, borders, and ambient glow */
-  rgb: string;
+export interface ClayTheme {
+  /** Base pastel accent color from the design system */
+  pastel: string;
+  /** Light sculpted clay card surface */
+  surface: string;
+  /** Raised icon well surface */
+  iconWell: string;
+  /** Deeper matching pastel color for crisp icons & arrows */
+  iconColor: string;
+  /** RGB triplet for soft clay outer & inset shadows */
+  shadowRgb: string;
 }
 
 export interface ProfileLink {
   /** Unique identifier for React keys and accessibility hooks */
   id: string;
-  /** Primary label displayed on the card */
+  /** Primary label displayed on the clay card */
   title: string;
   /** Supporting description */
   subtitle?: string;
@@ -18,8 +24,8 @@ export interface ProfileLink {
   url?: string;
   /** Icon key rendered by LinkIcon */
   icon: LinkIconId;
-  /** Individual card neon accent color */
-  accent: LinkAccent;
+  /** Individual pastel clay theme */
+  clay: ClayTheme;
   /** Toggle interactivity; unconfigured links stay inactive */
   enabled: boolean;
   /** Display sort order (ascending) */
@@ -44,7 +50,7 @@ export const PROFILE_IDENTITY = {
 /**
  * Centralized link configuration for Eesub Links.
  *
- * To edit a link: update `title`, `subtitle`, `url`, `icon`, or `accent`.
+ * To edit a link: update `title`, `subtitle`, `url`, `icon`, or `clay`.
  * To reorder links: update each item's `order` number.
  * To disable a link: set `enabled: false`.
  * To add a link: append a new ProfileLink object with a unique `id`.
@@ -56,9 +62,12 @@ export const PROFILE_LINKS: ProfileLink[] = [
     subtitle: 'Explore my work and digital portfolio.',
     url: 'https://eesub-labs-teal.vercel.app/',
     icon: 'portfolio',
-    accent: {
-      hex: '#9B5CFF',
-      rgb: '155, 92, 255',
+    clay: {
+      pastel: '#A78BFA',
+      surface: '#EFEAFF',
+      iconWell: '#E4DBFF',
+      iconColor: '#6D4AFF',
+      shadowRgb: '140, 114, 232',
     },
     enabled: true,
     order: 1,
@@ -69,9 +78,12 @@ export const PROFILE_LINKS: ProfileLink[] = [
     subtitle: 'View my resume and professional experience.',
     url: 'https://drive.google.com/file/d/1CLDm-66yL1v8yC_KfAGz-zioD1IuP52e/view?usp=drivesdk',
     icon: 'resume',
-    accent: {
-      hex: '#00D9FF',
-      rgb: '0, 217, 255',
+    clay: {
+      pastel: '#83DDF2',
+      surface: '#E5F8FD',
+      iconWell: '#D2F2FB',
+      iconColor: '#0E86A8',
+      shadowRgb: '105, 195, 222',
     },
     enabled: true,
     order: 2,
@@ -82,9 +94,12 @@ export const PROFILE_LINKS: ProfileLink[] = [
     subtitle: "Let's connect and chat with me.",
     url: 'https://wa.me/919505561854',
     icon: 'whatsapp',
-    accent: {
-      hex: '#25D366',
-      rgb: '37, 211, 102',
+    clay: {
+      pastel: '#9BE7BE',
+      surface: '#E8FAEF',
+      iconWell: '#D6F5E3',
+      iconColor: '#1B8A4E',
+      shadowRgb: '112, 202, 154',
     },
     enabled: true,
     order: 3,
@@ -95,9 +110,12 @@ export const PROFILE_LINKS: ProfileLink[] = [
     subtitle: 'Follow my updates and behind-the-scenes.',
     url: 'https://www.instagram.com/cubic_soul_?jplx=M3Y3ejhucXJ0Nm5n',
     icon: 'instagram',
-    accent: {
-      hex: '#FF4D9D',
-      rgb: '255, 77, 157',
+    clay: {
+      pastel: '#F5A9D0',
+      surface: '#FCECF4',
+      iconWell: '#F9DCEB',
+      iconColor: '#C9387D',
+      shadowRgb: '218, 138, 182',
     },
     enabled: true,
     order: 4,
