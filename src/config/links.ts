@@ -9,8 +9,12 @@ export interface ClayTheme {
   iconWell: string;
   /** Deeper matching pastel color for crisp icons & arrows */
   iconColor: string;
-  /** RGB triplet for soft clay outer & inset shadows */
+  /** RGB triplet for subtle clay shadows */
   shadowRgb: string;
+  /** Accent neon color for the moving half-border light */
+  neonHex: string;
+  /** RGB triplet for the moving half-border light */
+  neonRgb: string;
 }
 
 export interface ProfileLink {
@@ -26,7 +30,7 @@ export interface ProfileLink {
   url?: string;
   /** Icon key rendered by LinkIcon */
   icon: LinkIconId;
-  /** Individual pastel clay theme */
+  /** Individual pastel clay & border-light theme */
   clay: ClayTheme;
   /** Toggle interactivity; unconfigured links stay inactive */
   enabled: boolean;
@@ -45,7 +49,7 @@ export const PROFILE_IDENTITY = {
    *   public/images/profile.jpg
    * (or update this path to match your filename, e.g. '/images/eesub.png')
    */
-  avatarPath: '/images/profile.jpg',
+  avatarPath: '/images/profile.webp',
   avatarAlt: 'Shaik Eesub Vali profile photograph',
 } as const;
 
@@ -71,6 +75,8 @@ export const PROFILE_LINKS: ProfileLink[] = [
       iconWell: '#E4DBFF',
       iconColor: '#6D4AFF',
       shadowRgb: '140, 114, 232',
+      neonHex: '#9B5CFF',
+      neonRgb: '155, 92, 255',
     },
     enabled: true,
     order: 1,
@@ -88,6 +94,8 @@ export const PROFILE_LINKS: ProfileLink[] = [
       iconWell: '#D2F2FB',
       iconColor: '#0E86A8',
       shadowRgb: '105, 195, 222',
+      neonHex: '#00D9FF',
+      neonRgb: '0, 217, 255',
     },
     enabled: true,
     order: 2,
@@ -105,6 +113,8 @@ export const PROFILE_LINKS: ProfileLink[] = [
       iconWell: '#D6F5E3',
       iconColor: '#1B8A4E',
       shadowRgb: '112, 202, 154',
+      neonHex: '#25D366',
+      neonRgb: '37, 211, 102',
     },
     enabled: true,
     order: 3,
@@ -122,6 +132,8 @@ export const PROFILE_LINKS: ProfileLink[] = [
       iconWell: '#F9DCEB',
       iconColor: '#C9387D',
       shadowRgb: '218, 138, 182',
+      neonHex: '#FF4D9D',
+      neonRgb: '255, 77, 157',
     },
     enabled: true,
     order: 4,

@@ -8,50 +8,40 @@ interface LinkButtonProps {
   index: number;
 }
 
-const CARD_FLOAT_TIMINGS = [
-  { duration: '4.2s', delay: '0s' },
-  { duration: '4.6s', delay: '-1.2s' },
-  { duration: '4.0s', delay: '-2.5s' },
-  { duration: '4.8s', delay: '-3.7s' },
-];
-
-const ICON_FLOAT_TIMINGS = [
-  { duration: '2.9s', delay: '-0.3s' },
-  { duration: '3.3s', delay: '-1.4s' },
-  { duration: '2.7s', delay: '-2.1s' },
-  { duration: '3.5s', delay: '-0.8s' },
+const BORDER_ORBIT_TIMINGS = [
+  { duration: '5.2s', delay: '0s' },
+  { duration: '5.8s', delay: '-1.6s' },
+  { duration: '5.0s', delay: '-3.1s' },
+  { duration: '6.0s', delay: '-4.2s' },
 ];
 
 export function LinkButton({ link, index }: LinkButtonProps) {
   const active = isLinkActive(link);
-  const cardFloat = CARD_FLOAT_TIMINGS[index % CARD_FLOAT_TIMINGS.length];
-  const iconFloat = ICON_FLOAT_TIMINGS[index % ICON_FLOAT_TIMINGS.length];
+  const borderOrbit = BORDER_ORBIT_TIMINGS[index % BORDER_ORBIT_TIMINGS.length];
 
   const clayStyle = {
     '--clay-surface': link.clay.surface,
     '--clay-well': link.clay.iconWell,
     '--clay-accent': link.clay.iconColor,
     '--clay-shadow-rgb': link.clay.shadowRgb,
-    '--card-float-duration': cardFloat.duration,
-    '--card-float-delay': cardFloat.delay,
-    '--icon-float-duration': iconFloat.duration,
-    '--icon-float-delay': iconFloat.delay,
+    '--neon-color': link.clay.neonHex,
+    '--neon-rgb': link.clay.neonRgb,
+    '--border-orbit-duration': borderOrbit.duration,
+    '--border-orbit-delay': borderOrbit.delay,
   } as CSSProperties;
 
   const iconContainer = (
     <span
-      className="clay-icon-well flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] text-[var(--clay-accent)] sm:h-12 sm:w-12 sm:rounded-2xl"
+      className="clay-icon-well relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] text-[var(--clay-accent)] sm:h-11 sm:w-11 sm:rounded-[14px]"
       aria-hidden="true"
     >
-      <span className="clay-icon-bob flex items-center justify-center">
-        <LinkIcon icon={link.icon} className="h-[19px] w-[19px] sm:h-[21px] sm:w-[21px]" />
-      </span>
+      <LinkIcon icon={link.icon} className="h-[19px] w-[19px] sm:h-[20px] sm:w-[20px]" />
     </span>
   );
 
   const subtitleContent = link.mobileSubtitle ? (
     <>
-      <span className="mt-0.5 block text-[0.78rem] leading-snug text-[#5D5B78] sm:hidden">
+      <span className="mt-0.5 block text-[0.75rem] leading-snug text-[#5D5B78] sm:hidden">
         {link.mobileSubtitle}
       </span>
       <span className="mt-0.5 hidden text-[0.8125rem] leading-snug text-[#5D5B78] sm:block">
@@ -59,7 +49,7 @@ export function LinkButton({ link, index }: LinkButtonProps) {
       </span>
     </>
   ) : link.subtitle ? (
-    <span className="mt-0.5 block text-[0.8125rem] leading-snug text-[#5D5B78]">
+    <span className="mt-0.5 block text-[0.75rem] leading-snug text-[#5D5B78] sm:text-[0.8125rem]">
       {link.subtitle}
     </span>
   ) : null;
@@ -76,22 +66,24 @@ export function LinkButton({ link, index }: LinkButtonProps) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={accessibleLabel}
-          className="clay-link-card clay-link-card--active group flex min-h-[62px] w-full items-center gap-3 rounded-[24px] px-3.5 py-2.5 text-left sm:min-h-[74px] sm:gap-3.5 sm:rounded-[28px] sm:px-5 sm:py-3.5"
+          className="clay-link-card clay-link-card--active group flex min-h-[54px] w-full items-center gap-2.5 rounded-[20px] px-3 py-2 text-left sm:min-h-[64px] sm:gap-3 sm:rounded-[24px] sm:px-4 sm:py-3"
         >
+          <span className="clay-half-neon-border" aria-hidden="true" />
+
           {iconContainer}
 
-          <span className="min-w-0 flex-1">
-            <span className="block text-[0.9375rem] leading-snug font-semibold tracking-[-0.01em] text-[var(--text-primary)] sm:text-[0.95rem]">
+          <span className="relative z-10 min-w-0 flex-1">
+            <span className="block text-[0.9375rem] leading-tight font-semibold tracking-[-0.01em] text-[var(--text-primary)] sm:text-[0.95rem]">
               {link.title}
             </span>
             {subtitleContent}
           </span>
 
           <span
-            className="clay-arrow-well flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[var(--clay-accent)] sm:h-8 sm:w-8"
+            className="clay-arrow-well relative z-10 flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-full text-[var(--clay-accent)] sm:h-7 sm:w-7"
             aria-hidden="true"
           >
-            <ArrowUpRight className="clay-arrow-icon h-3.5 w-3.5 sm:h-4 sm:w-4" strokeWidth={2.2} />
+            <ArrowUpRight className="clay-arrow-icon h-[15px] w-[15px] sm:h-4 sm:w-4" strokeWidth={2.2} />
           </span>
         </a>
       </div>
@@ -105,19 +97,21 @@ export function LinkButton({ link, index }: LinkButtonProps) {
         disabled
         aria-disabled="true"
         aria-label={`${link.title} — ${link.statusLabel ?? 'Currently unavailable'}`}
-        className="clay-link-card clay-link-card--disabled flex min-h-[62px] w-full items-center gap-3 rounded-[24px] px-3.5 py-2.5 text-left sm:min-h-[74px] sm:gap-3.5 sm:rounded-[28px] sm:px-5 sm:py-3.5"
+        className="clay-link-card clay-link-card--disabled flex min-h-[54px] w-full items-center gap-2.5 rounded-[20px] px-3 py-2 text-left sm:min-h-[64px] sm:gap-3 sm:rounded-[24px] sm:px-4 sm:py-3"
       >
+        <span className="clay-half-neon-border" aria-hidden="true" />
+
         {iconContainer}
 
-        <span className="min-w-0 flex-1">
-          <span className="block text-[0.9375rem] leading-snug font-semibold tracking-[-0.01em] text-[var(--text-primary)] sm:text-[0.95rem]">
+        <span className="relative z-10 min-w-0 flex-1">
+          <span className="block text-[0.9375rem] leading-tight font-semibold tracking-[-0.01em] text-[var(--text-primary)] sm:text-[0.95rem]">
             {link.title}
           </span>
           {subtitleContent}
         </span>
 
         {link.statusLabel ? (
-          <span className="clay-pill-badge shrink-0 rounded-full px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)]">
+          <span className="clay-pill-badge relative z-10 shrink-0 rounded-full px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)]">
             {link.statusLabel}
           </span>
         ) : null}

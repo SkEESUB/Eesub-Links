@@ -12,7 +12,7 @@ export function App() {
       </div>
 
       {/* Main inflated clay digital business card */}
-      <main className="clay-main-card card-enter relative z-10 w-full max-w-[440px] rounded-[32px] px-4 py-4 sm:rounded-[40px] sm:px-7 sm:py-7">
+      <main className="clay-main-card card-enter relative z-10 w-full max-w-[440px] rounded-[32px] px-4 py-4 sm:rounded-[40px] sm:px-7 sm:py-6">
         <IdentityHeader />
 
         {/* Subtle recessed clay divider */}
